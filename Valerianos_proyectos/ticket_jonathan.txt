@@ -1,0 +1,14 @@
+========================================
+        VALERIANOS - PASTELERÍA FINA      
+========================================
+Cliente: jonathan
+----------------------------------------
+PRODUCTOS COMPRADOS:
+- Torta de Chocolate x 1 -> S/. 45.00
+- Cheesecake de Fresa x 1 -> S/. 50.00
+- Alfajores Artesanales (x6) x 1 -> S/. 15.00
+- Keke de Zanahoria x 1 -> S/. 30.00
+----------------------------------------
+TOTAL PAGADO: S/. 140.00
+========================================
+¡Gracias por su preferencia! 🍰

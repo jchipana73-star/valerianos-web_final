@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro - Valerianos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center vh-100">
+
+    <div class="card shadow-sm p-4" style="width: 380px;">
+        <h3 class="text-center text-danger fw-bold mb-3">🍰 Valerianos</h3>
+        <p class="text-center text-muted mb-4">Crea una nueva cuenta</p>
+        
+        {% if error %}
+            <div class="alert alert-warning py-2" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form action="/registro" method="POST">
+            <div class="mb-3">
+                <label for="usuario" class="form-label">Nuevo Usuario:</label>
+                <input type="text" class="form-control" id="usuario" name="usuario" required placeholder="Elige un usuario">
+            </div>
+            <div class="mb-3">
+                <label for="clave" class="form-label">Contraseña:</label>
+                <input type="password" class="form-control" id="clave" name="clave" required placeholder="Elige una contraseña">
+            </div>
+            <button type="submit" class="btn btn-success w-100 mb-3">Registrarse</button>
+        </form>
+        
+        <div class="text-center">
+            <p class="text-muted small">¿Ya tienes cuenta? <a href="/" class="text-danger text-decoration-none">Inicia sesión</a></p>
+        </div>
+    </div>
+
+</body>
+</html>
