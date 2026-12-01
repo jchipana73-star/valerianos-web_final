@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administración - Valerianos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Barra de Navegación del Administrador -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/admin">⚙️ Panel Admin - Valerianos</a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text text-light me-3">Usuario: <strong>{{ usuario }}</strong></span>
+                <a class="nav-link text-warning fw-bold" href="/logout">Cerrar Sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <h2 class="fw-bold text-dark">Gestión de Inventario y Stock</h2>
+                <p class="text-muted">Control centralizado de productos para administradores.</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <a href="/tienda" class="btn btn-outline-danger">🛒 Ver Vista Pública (Tienda)</a>
+            </div>
+        </div>
+
+        <!-- Tabla de Control de Stock -->
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Código</th>
+                                <th>Producto</th>
+                                <th>Precio Unitario</th>
+                                <th>Stock Actual</th>
+                                <th>Estado</th>
+                                <th class="text-center">Acciones (Reabastecer)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for p in productos %}
+                            <tr>
+                                <td><strong>{{ p.codigo }}</strong></td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="{{ p.imagen }}" alt="" style="width: 40px; height: 40px; object-fit: cover;" class="rounded me-2">
+                                        <span>{{ p.nombre }}</span>
+                                    </div>
+                                </td>
+                                <td>S/. {{ "%.2f"|format(p.precio) }}</td>
+                                <td>
+                                    {% if p.stock > 0 %}
+                                        <span class="badge bg-success fs-6">{{ p.stock }} unidades</span>
+                                    {% else %}
+                                        <span class="badge bg-danger fs-6">Agotado</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if p.stock > 0 %}
+                                        <span class="text-success fw-bold">Disponible</span>
+                                    {% else %}
+                                        <span class="text-danger fw-bold">Sin Stock</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center">
+                                    <!-- Formulario para reabastecer stock de manera dinámica -->
+                                    <form action="/admin/reabastecer/{{ p.codigo }}" method="POST" class="d-inline-flex gap-2 justify-content-center">
+                                        <input type="number" name="cantidad" value="10" min="1" max="100" class="form-control form-control-sm" style="width: 70px;">
+                                        <button type="submit" class="btn btn-primary btn-sm">➕ Reabastecer</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
