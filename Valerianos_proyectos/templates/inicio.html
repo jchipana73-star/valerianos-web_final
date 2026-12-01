@@ -11,13 +11,17 @@
         <div class="container">
             <a class="navbar-brand fw-bold" href="/inicio">🍰 Valerianos</a>
             <div class="navbar-nav ms-auto">
-                <a class="nav-link active" href="/inicio">Inicio</a>
+                <a class="nav-link" href="/inicio">Inicio</a>
                 <a class="nav-link" href="/quienes-somos">Quiénes Somos</a>
                 <a class="nav-link" href="/productos">Productos</a>
                 <a class="nav-link" href="/tienda">Tienda</a>
                 <a class="nav-link" href="/contacto">Contacto</a>
-                <a class="nav-link text-warning fw-bold ms-3" href="/logout">Salir ({{ usuario }})</a>
-            </div>
+                    {% if session.get('usuario_actual') == 'admin' %}
+                        <a class="nav-link btn btn-warning text-dark fw-bold px-3 ms-2 mb-2 mb-lg-0" href="/admin">⚙️ Volver al Panel Admin</a>
+                    {% endif %}
+
+                    <a class="nav-link text-danger fw-bold" href="/logout">Salir</a>
+                </div>
         </div>
     </nav>
 

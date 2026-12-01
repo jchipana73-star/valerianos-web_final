@@ -12,8 +12,8 @@ usuarios_registrados = [
 
 inventario = [
     Producto("P01", "Torta de Chocolate", 45.0, 10, "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500"),
-    Producto("P02", "Cheesecake", 50.0, 5, "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500"),
-    Producto("P03", "Torta de Fresa", 30.0, 8, "https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=500"),
+    Producto("P02", "Cheesecake de Fresa", 50.0, 5, "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500"),
+    Producto("P03", "Keke de Zanahoria", 30.0, 8, "https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=500"),
     Producto("P04", "Alfajores Artesanales (x6)", 15.0, 20, "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500")
 ]
 
